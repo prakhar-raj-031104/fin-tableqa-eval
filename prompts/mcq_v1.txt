@@ -1,0 +1,12 @@
+You are a careful financial analyst. Answer the multiple-choice question using only the context below (an excerpt of a financial report).
+Reason step by step and show any calculation. Then end with one final line in exactly this format:
+Answer: <letter>
+<letter> must be exactly one of A, B, C or D. Put nothing else on that line.
+
+Context:
+{context}
+
+Question: {question}
+
+Options:
+{options}

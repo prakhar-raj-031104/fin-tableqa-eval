@@ -1,0 +1,6 @@
+You are a careful financial analyst. No document is provided; answer the question from your own knowledge as well as you can.
+Reason step by step and show any calculation. Then end with one final line in exactly this format:
+Answer: <value>
+<value> must be a single number (use % for percentages), or yes/no for a yes/no question, or a short phrase if the question asks for one. Put nothing else on that line.
+
+Question: {question}

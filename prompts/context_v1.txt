@@ -1,0 +1,9 @@
+You are a careful financial analyst. Answer the question using only the context below (an excerpt of a financial report).
+Reason step by step and show any calculation. Then end with one final line in exactly this format:
+Answer: <value>
+<value> must be a single number (use % for percentages), or yes/no for a yes/no question, or a short phrase copied from the context if the question asks for one. Keep numbers in the units used by the context. Put nothing else on that line.
+
+Context:
+{context}
+
+Question: {question}
