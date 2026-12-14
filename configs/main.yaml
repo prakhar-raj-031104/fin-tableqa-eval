@@ -1,0 +1,35 @@
+# Main study configuration. Every value here is recorded with the predictions.
+run_name: main
+seed: 13                     # subset sampling seed
+data_dir: data
+datasets:
+  finqa: {n: 300, split_file: data/splits/finqa_test_300_seed13.json}
+  tatqa: {n: 300, split_file: data/splits/tatqa_dev_300_seed13.json}
+
+conditions: [closed_book, full_context, retrieved, oracle, full_context_rowwise]
+prompt_version: v1
+
+retrieval:
+  retriever: bm25            # bm25 | dense
+  dense_model: sentence-transformers/all-MiniLM-L6-v2
+  k_rows: 3
+  k_sentences: 3
+
+generation:
+  max_tokens: 512
+  temperature: 0.0
+  seed: 0
+
+scoring:
+  rel_tol: 0.01
+  n_boot: 2000
+
+mcq:
+  n: 200
+  seed: 13
+  split_file: data/splits/finqa_mcq_200_seed13.json
+
+models_file: configs/models.yaml
+raw_dir: results/raw                 # response cache (gitignored)
+predictions_dir: results/predictions # scored per-item rows (committed)
+workers: 1                           # concurrent requests (raise for vLLM / hosted APIs)

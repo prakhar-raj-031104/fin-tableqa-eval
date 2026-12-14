@@ -1,0 +1,24 @@
+# Models to evaluate. Edit freely. `name` is the label used in results; `model` is the
+# identifier the backend understands.
+#
+# backend: openai -> any OpenAI-compatible /v1 endpoint (Ollama, vLLM, Groq, llama.cpp)
+# backend: hf     -> local Hugging Face transformers (set `model` to a hub id)
+#
+# Ollama note: its default context window can be smaller than a full FinQA page. Start the
+# server with OLLAMA_CONTEXT_LENGTH=8192 (or larger); otherwise long prompts are truncated
+# silently. prompt_tokens is logged per call so truncation can be detected afterwards.
+defaults:
+  backend: openai
+  base_url: http://localhost:11434/v1
+  api_key_env: null          # e.g. GROQ_API_KEY; the key itself is never stored
+  timeout: 600
+
+models:
+  - {name: qwen2.5-7b,   model: "qwen2.5:7b-instruct"}
+  - {name: llama3.1-8b,  model: "llama3.1:8b-instruct-q4_K_M"}   # Ollama has no bare 8b-instruct tag
+  - {name: mistral-7b,   model: "mistral:7b-instruct"}
+  - {name: qwen2.5-1.5b, model: "qwen2.5:1.5b-instruct"}         # small model, to study scale
+
+# Examples for other backends:
+#  - {name: qwen2.5-1.5b-hf, backend: hf, model: Qwen/Qwen2.5-1.5B-Instruct}
+#  - {name: llama3.1-8b-groq, model: llama-3.1-8b-instant, base_url: https://api.groq.com/openai/v1, api_key_env: GROQ_API_KEY}
