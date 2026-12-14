@@ -1,0 +1,21 @@
+# datasets (keep their own licenses; fetched by scripts/download_data.py)
+data/*
+!data/splits/
+# raw response cache (large; scored rows in results/predictions are committed instead)
+results/raw/
+# secrets, weights, caches
+.env
+.env.*
+*.key
+*.safetensors
+*.gguf
+*.bin
+*.pt
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+.DS_Store

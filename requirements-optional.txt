@@ -1,0 +1,5 @@
+# Only needed for the Hugging Face backend / the dense retriever.
+torch>=2,<3
+transformers>=4,<6
+accelerate>=1,<2
+sentence-transformers>=3,<6
