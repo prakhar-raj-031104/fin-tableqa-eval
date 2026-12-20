@@ -2,7 +2,7 @@
 PY ?= python
 CONFIG ?= configs/main.yaml
 
-.PHONY: all data splits eval mcq report test lint smoke
+.PHONY: all data splits validate eval mcq report test lint smoke
 
 all: data eval mcq report
 
@@ -11,6 +11,9 @@ data:
 
 splits: data   # only needed if you change seed / subset sizes; the default id files are committed
 	$(PY) scripts/make_splits.py --config $(CONFIG)
+
+validate: data   # model-free checks of the data pipeline and retrieval
+	$(PY) scripts/validate_data.py
 
 eval:
 	$(PY) scripts/run_eval.py --config $(CONFIG)

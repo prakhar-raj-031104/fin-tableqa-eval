@@ -1,0 +1,85 @@
+{
+  "normalised_questions": {
+    "finqa": 1147,
+    "tatqa": 1419
+  },
+  "subsets": {
+    "finqa": {
+      "items": 300,
+      "answer_types": {
+        "arithmetic": 294,
+        "yes_no": 6
+      },
+      "mean_table_body_rows": 5.6,
+      "mean_text_sentences": 23.8
+    },
+    "tatqa": {
+      "items": 300,
+      "answer_types": {
+        "span": 139,
+        "arithmetic": 161
+      },
+      "mean_table_body_rows": 8.0,
+      "mean_text_sentences": 5.1
+    }
+  },
+  "bm25_recall": {
+    "finqa": {
+      "k=1": {
+        "row_recall": 0.594,
+        "items_with_gold_rows": 215,
+        "sentence_recall": 0.596,
+        "items_with_gold_sentences": 126,
+        "all_gold_evidence_retrieved": 0.405,
+        "items_with_any_gold": 299
+      },
+      "k=3": {
+        "row_recall": 0.898,
+        "items_with_gold_rows": 215,
+        "sentence_recall": 0.767,
+        "items_with_gold_sentences": 126,
+        "all_gold_evidence_retrieved": 0.766,
+        "items_with_any_gold": 299
+      },
+      "k=5": {
+        "row_recall": 0.963,
+        "items_with_gold_rows": 215,
+        "sentence_recall": 0.837,
+        "items_with_gold_sentences": 126,
+        "all_gold_evidence_retrieved": 0.87,
+        "items_with_any_gold": 299
+      }
+    },
+    "tatqa": {
+      "k=1": {
+        "row_recall": 0.595,
+        "items_with_gold_rows": 203,
+        "sentence_recall": 0.644,
+        "items_with_gold_sentences": 156,
+        "all_gold_evidence_retrieved": 0.526,
+        "items_with_any_gold": 289
+      },
+      "k=3": {
+        "row_recall": 0.907,
+        "items_with_gold_rows": 203,
+        "sentence_recall": 0.904,
+        "items_with_gold_sentences": 156,
+        "all_gold_evidence_retrieved": 0.848,
+        "items_with_any_gold": 289
+      },
+      "k=5": {
+        "row_recall": 0.973,
+        "items_with_gold_rows": 203,
+        "sentence_recall": 0.971,
+        "items_with_gold_sentences": 156,
+        "all_gold_evidence_retrieved": 0.955,
+        "items_with_any_gold": 289
+      }
+    }
+  },
+  "mcq": {
+    "built": 200,
+    "total": 200,
+    "failures": {}
+  }
+}
